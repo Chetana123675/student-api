@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Student API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "id", "value": "PASTE_STUDENT_ID_HERE" }
+  ],
+  "item": [
+    {
+      "name": "Create Student (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rohan Patil\",\n  \"email\": \"rohan@example.com\",\n  \"age\": 20,\n  \"course\": \"Computer Engineering\",\n  \"grade\": \"A\"\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Create Student - Invalid (400 test)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"A\",\n  \"email\": \"not-an-email\",\n  \"age\": 5\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Get All Students (GET)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students?page=1&limit=10" }
+    },
+    {
+      "name": "Get One Student (GET)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{id}}" }
+    },
+    {
+      "name": "Update Student (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 21,\n  \"grade\": \"B\"\n}" },
+        "url": "{{baseUrl}}/api/students/{{id}}"
+      }
+    },
+    {
+      "name": "Delete Student (DELETE)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{id}}" }
+    },
+    {
+      "name": "Invalid ID (400 test)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/123" }
+    }
+  ]
+}
